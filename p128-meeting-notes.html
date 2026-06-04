@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Line Extension to P128 — Meeting Notes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: #f2f2f7;
+      color: #1c1c1e;
+      padding: 40px 24px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1c1c1e;
+      margin-bottom: 32px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #d1d1d6;
+    }
+
+    .section {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #3a3a3c;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e5ea;
+    }
+
+    .question-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f2f2f7;
+    }
+
+    .question-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .question-row:first-of-type {
+      padding-top: 0;
+    }
+
+    .question-label {
+      flex: 0 0 44%;
+      font-size: 14px;
+      color: #3a3a3c;
+      padding-top: 9px;
+      line-height: 1.5;
+    }
+
+    .question-label::before {
+      content: "›";
+      color: #8e8e93;
+      margin-right: 6px;
+      font-size: 15px;
+    }
+
+    textarea {
+      flex: 1;
+      min-height: 60px;
+      border: 1px solid #d1d1d6;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #1c1c1e;
+      background: #f9f9fb;
+      resize: vertical;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      line-height: 1.5;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #0071e3;
+      box-shadow: 0 0 0 3px rgba(0,113,227,0.15);
+      background: #fff;
+    }
+
+    textarea::placeholder {
+      color: #aeaeb2;
+    }
+
+    .print-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 22px;
+      background: #0071e3;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .print-btn:hover { background: #0077ed; }
+
+    @media print {
+      body { background: #fff; padding: 20px; }
+      .print-btn { display: none; }
+      textarea { border: 1px solid #ccc; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Product Line Extension to P128 — Meeting Notes</h1>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <div class="section-title">When Should a Product Line Be Extended?</div>
+
+    <div class="question-row">
+      <div class="question-label">What are the qualifying conditions for P128 extension?</div>
+      <textarea placeholder="Notes..."></textarea>
+    </div>
+
+    <div class="question-row">
+      <div class="question-label">What role or team should extend to P128?</div>
+      <textarea placeholder="Notes..."></textarea>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <div class="section-title">Who Is Responsible for the P128 Extension?</div>
+
+    <div class="question-row">
+      <div class="question-label">What role or team is responsible for executing the extension?</div>
+      <textarea placeholder="Notes..."></textarea>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <div class="section-title">Project Sensitivity Level — Update to White</div>
+
+    <div class="question-row">
+      <div class="question-label">What are the qualifying conditions for the update?</div>
+      <textarea placeholder="Notes..."></textarea>
+    </div>
+
+    <div class="question-row">
+      <div class="question-label">When should the project sensitivity level be updated to White?</div>
+      <textarea placeholder="Notes..."></textarea>
+    </div>
+
+    <div class="question-row">
+      <div class="question-label">Who is responsible for updating the sensitivity level?</div>
+      <textarea placeholder="Notes..."></textarea>
+    </div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+</body>
+</html>

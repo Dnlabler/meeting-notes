@@ -116,9 +116,36 @@
 
     .print-btn:hover { background: #0077ed; }
 
+    .clear-btn {
+      display: inline-block;
+      margin-top: 8px;
+      margin-left: 12px;
+      padding: 10px 22px;
+      background: #ff3b30;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .clear-btn:hover { background: #e0352b; }
+
+    .save-indicator {
+      display: inline-block;
+      margin-left: 14px;
+      font-size: 13px;
+      color: #34c759;
+      opacity: 0;
+      transition: opacity 0.4s;
+      vertical-align: middle;
+    }
+
     @media print {
       body { background: #fff; padding: 20px; }
-      .print-btn { display: none; }
+      .print-btn, .clear-btn, .save-indicator { display: none; }
       textarea { border: 1px solid #ccc; background: #fff; }
     }
   </style>
@@ -173,6 +200,37 @@
   </div>
 
   <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  <button class="clear-btn" onclick="clearAll()">Clear All Notes</button>
+  <span class="save-indicator" id="saveIndicator">✓ Saved</span>
+
+  <script>
+    const indicator = document.getElementById('saveIndicator');
+
+    function flashSaved() {
+      indicator.style.opacity = '1';
+      clearTimeout(indicator._t);
+      indicator._t = setTimeout(() => indicator.style.opacity = '0', 1500);
+    }
+
+    document.querySelectorAll('textarea').forEach((ta, i) => {
+      ta.id = 'field-' + i;
+      const saved = localStorage.getItem(ta.id);
+      if (saved) ta.value = saved;
+
+      ta.addEventListener('input', () => {
+        localStorage.setItem(ta.id, ta.value);
+        flashSaved();
+      });
+    });
+
+    function clearAll() {
+      if (!confirm('Clear all saved notes? This cannot be undone.')) return;
+      document.querySelectorAll('textarea').forEach(ta => {
+        localStorage.removeItem(ta.id);
+        ta.value = '';
+      });
+    }
+  </script>
 
 </body>
 </html>
